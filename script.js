@@ -24,8 +24,8 @@
 
   const CONFIG = {
     // Four digits. Also update pinHint so your loved one can unlock the gift.
-    pin: "1402",
-    pinHint: "14 · 02",
+    pin: "1225",
+    pinHint: "12 · 25",
 
     // Used for the "days of us" counter on the anniversary page.
     togetherSince: "2021-02-14",
@@ -93,7 +93,7 @@
 
   const PAGES = ["letter", "story", "anniversary", "memories"];
   const PIN_LENGTH = 4;
-  const VALID_PIN = /^\d{4}$/.test(String(CONFIG.pin)) ? String(CONFIG.pin) : "1402";
+  const VALID_PIN = /^\d{4}$/.test(String(CONFIG.pin)) ? String(CONFIG.pin) : "1225";
   const memoryMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ========================================================================

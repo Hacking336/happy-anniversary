@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A little digital anniversary gift, made with all my love.">
+  <meta name="theme-color" content="#fbe3eb">
+  <title>Happy Anniversary, My Love</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Parisienne&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-locked">
+
+  <a class="skip-link" href="#main">Skip to the anniversary message</a>
+
+  <!-- Shared icon set -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="heartGradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ee8da9"/>
+        <stop offset="0.55" stop-color="#cf5b81"/>
+        <stop offset="1" stop-color="#9e3057"/>
+      </linearGradient>
+    </defs>
+
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+    </symbol>
+    <symbol id="icon-heart-solid" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </symbol>
+    <symbol id="icon-backspace" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 6H8l-6 6 6 6h13a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 10l4 4M16 10l-4 4"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="icon-music" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13"/>
+      <circle fill="none" stroke="currentColor" stroke-width="1.8" cx="6" cy="18" r="3"/>
+      <circle fill="none" stroke="currentColor" stroke-width="1.8" cx="18" cy="16" r="3"/>
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <rect x="6.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/>
+      <rect x="13.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M14 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 12H4M10 6l-6 6 6 6"/>
+    </symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v16M6 14l6 6 6-6"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+    </symbol>
+    <symbol id="icon-sparkle" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M11 2.5l2.1 6.6 6.4 2-6.4 2L11 19.7l-2.1-6.6-6.4-2 6.4-2L11 2.5z"/>
+      <path fill="currentColor" d="M19.3 14.4l.8 2.4 2.4.8-2.4.8-.8 2.4-.8-2.4-2.4-.8 2.4-.8.8-2.4z"/>
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <rect fill="none" stroke="currentColor" stroke-width="1.8" x="3" y="5" width="18" height="14" rx="3"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 8l8 5.5L20 8"/>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C10.5 5 8.5 4.5 4 5v13c4.5-.5 6.5 0 8 1.5 1.5-1.5 3.5-2 8-1.5V5c-4.5-.5-6.5 0-8 1.5z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 6.5v13"/>
+    </symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/>
+      <circle fill="none" stroke="currentColor" stroke-width="1.8" cx="12" cy="13" r="3.4"/>
+    </symbol>
+    <symbol id="icon-coffee" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 9h13v5.5A4.5 4.5 0 0 1 12.5 19h-4A4.5 4.5 0 0 1 4 14.5V9z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M17 10.5h1.5a2.75 2.75 0 0 1 0 5.5H17"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 3v3M12 3v3M3 21h16"/>
+    </symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/>
+      <circle fill="none" stroke="currentColor" stroke-width="1.8" cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle fill="none" stroke="currentColor" stroke-width="1.8" cx="12" cy="12" r="4"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/>
+    </symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+    </symbol>
+    <symbol id="icon-key" viewBox="0 0 24 24">
+      <circle fill="none" stroke="currentColor" stroke-width="1.8" cx="8" cy="15" r="4"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M11 12l9-9M17 6l2 2M14 9l2 2"/>
+    </symbol>
+  </svg>
+
+  <!-- Ambient background -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__glow ambient__glow--one"></div>
+    <div class="ambient__glow ambient__glow--two"></div>
+    <div class="ambient__glow ambient__glow--three"></div>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    <div class="ambient__grain"></div>
+  </div>
+  <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- ============ PASSWORD SCREEN ============ -->
+  <section class="lock-screen" id="lockScreen" aria-labelledby="lockTitle">
+    <div class="lock-shell">
+
+      <div class="lock-story">
+        <p class="script-note lock-story__note">A little something for you</p>
+        <h1 class="lock-title" id="lockTitle">Hi, <em>my love.</em></h1>
+        <p class="lock-copy">Some things are too big for a card. So I made you this instead. Unlock it with our little secret.</p>
+
+        <div class="heart-lock" id="heartLock" aria-hidden="true">
+          <span class="heart-lock__halo"></span>
+          <span class="heart-lock__ring"></span>
+          <svg class="heart-lock__heart" viewBox="0 0 24 24">
+            <path fill="url(#heartGradient)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span class="heart-lock__keyhole"></span>
+          <svg class="heart-lock__spark heart-lock__spark--one" viewBox="0 0 24 24"><use href="#icon-sparkle"></use></svg>
+          <svg class="heart-lock__spark heart-lock__spark--two" viewBox="0 0 24 24"><use href="#icon-sparkle"></use></svg>
+          <svg class="heart-lock__spark heart-lock__spark--three" viewBox="0 0 24 24"><use href="#icon-sparkle"></use></svg>
+        </div>
+
+        <p class="lock-story__signature">Sealed with love, for your eyes only.</p>
+      </div>
+
+      <div class="lock-card" id="lockCard">
+        <span class="lock-card__blossom" aria-hidden="true"></span>
+        <p class="eyebrow">Our little secret</p>
+        <h2 class="lock-card__title">Unlock your gift</h2>
+        <p class="lock-card__hint">Enter our four-digit number</p>
+
+        <div class="pin-dots" id="pinDots" aria-hidden="true">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+        <p class="pin-status" id="pinStatus" role="status" aria-live="polite"></p>
+
+        <div class="keypad" id="keypad" role="group" aria-label="Number keypad">
+          <button class="key-btn" type="button" data-key="1" aria-label="1">1</button>
+          <button class="key-btn" type="button" data-key="2" aria-label="2">2</button>
+          <button class="key-btn" type="button" data-key="3" aria-label="3">3</button>
+          <button class="key-btn" type="button" data-key="4" aria-label="4">4</button>
+          <button class="key-btn" type="button" data-key="5" aria-label="5">5</button>
+          <button class="key-btn" type="button" data-key="6" aria-label="6">6</button>
+          <button class="key-btn" type="button" data-key="7" aria-label="7">7</button>
+          <button class="key-btn" type="button" data-key="8" aria-label="8">8</button>
+          <button class="key-btn" type="button" data-key="9" aria-label="9">9</button>
+          <button class="key-btn key-btn--soft" type="button" data-key="backspace" aria-label="Delete last digit">
+            <svg class="icon" aria-hidden="true"><use href="#icon-backspace"></use></svg>
+          </button>
+          <button class="key-btn" type="button" data-key="0" aria-label="0">0</button>
+          <button class="key-btn key-btn--enter" type="button" data-key="enter" aria-label="Enter password">
+            <span>Enter</span>
+            <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+          </button>
+        </div>
+
+        <p class="pin-hint">
+          <svg class="icon" aria-hidden="true"><use href="#icon-key"></use></svg>
+          <span>Hint: our little number is <strong data-pin-hint>14 · 02</strong></span>
+        </p>
+      </div>
+    </div>
+
+    <p class="lock-foot">Made by hand, with all my heart <span aria-hidden="true">♥</span></p>
+  </section>
+
+  <!-- ============ ANNIVERSARY EXPERIENCE ============ -->
+  <div class="app" id="app" hidden>
+
+    <header class="topbar" id="topbar">
+      <button class="brand" type="button" data-goto="letter" aria-label="Our forever. Go to the Love Letter.">
+        <span class="brand__mark" aria-hidden="true">
+          <svg class="icon"><use href="#icon-heart-solid"></use></svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__names">You &amp; Me</span>
+          <span class="brand__sub">our forever</span>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Anniversary chapters">
+        <button class="nav-pill is-active" type="button" data-target="letter" aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+          <span class="nav-label"><span class="nav-label__long">Love </span>Letter</span>
+        </button>
+        <button class="nav-pill" type="button" data-target="story">
+          <svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg>
+          <span class="nav-label"><span class="nav-label__long">Our </span>Story</span>
+        </button>
+        <button class="nav-pill" type="button" data-target="anniversary">
+          <svg class="icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+          <span class="nav-label">Anniversary</span>
+        </button>
+        <button class="nav-pill" type="button" data-target="memories">
+          <svg class="icon" aria-hidden="true"><use href="#icon-camera"></use></svg>
+          <span class="nav-label"><span class="nav-label__long">Our </span>Memories</span>
+        </button>
+      </nav>
+
+      <button class="music-btn" id="musicToggle" type="button" aria-pressed="false" aria-label="Play background music">
+        <span class="music-btn__disc" aria-hidden="true">
+          <svg class="icon music-btn__icon music-btn__icon--play"><use href="#icon-music"></use></svg>
+          <svg class="icon music-btn__icon music-btn__icon--pause"><use href="#icon-pause"></use></svg>
+        </span>
+        <span class="music-btn__label">
+          <span class="music-btn__title" id="musicTitle">Play music</span>
+          <span class="music-btn__sub">our little melody</span>
+        </span>
+      </button>
+    </header>
+
+    <main class="main" id="main">
+
+      <!-- ---------- LOVE LETTER ---------- -->
+      <section class="page page--letter" id="page-letter" data-page="letter" aria-labelledby="letterTitle" tabindex="-1">
+        <div class="page-inner letter-layout">
+
+          <header class="page-head page-head--left reveal">
+            <p class="eyebrow">From my heart to yours</p>
+            <h1 class="page-title" id="letterTitle">Love <em>Letter</em></h1>
+            <p class="page-lede">Some things feel too big for a card. So I wrote them here, slowly, with you in every line.</p>
+            <div class="letter-aside-note reveal" style="--delay: 220ms">
+              <span class="letter-aside-note__icon" aria-hidden="true">
+                <svg class="icon"><use href="#icon-heart"></use></svg>
+              </span>
+              <p>Take your time, love. Every word here is yours.</p>
+            </div>
+          </header>
+
+          <div class="letter-wrap reveal" style="--delay: 140ms">
+            <span class="letter-tape" aria-hidden="true"></span>
+            <article class="letter-paper" aria-label="Love letter">
+              <header class="letter-head">
+                <div>
+                  <p class="letter-date">14 February</p>
+                  <p class="letter-place">Somewhere between hello and forever</p>
+                </div>
+                <div class="letter-stamp" aria-hidden="true">
+                  <svg class="icon"><use href="#icon-heart"></use></svg>
+                  <span>with love</span>
+                </div>
+              </header>
+
+              <div class="letter-scroll" id="letterScroll" tabindex="0" aria-label="Love letter. Scroll down to read every word.">
+                <div class="letter-body">
+                  <p class="letter-salutation">My dearest love,</p>
+                  <p class="letter-drop">I have started this letter a dozen times, and every time I put the pen down because there is no neat way to say what you are to me. You are the calm in my ordinary days and the reason my ordinary days feel extraordinary. How lucky am I that of all the people in the world, I get to love you?</p>
+                  <p>I still remember the rain the evening we met — the way you laughed when we both reached for the same umbrella, and how easily the hours disappeared after that. I did not know it then, but my whole life was quietly rearranging itself around you.</p>
+                  <p>Since then, you have given me a thousand little memories. Slow Sunday mornings. Songs we sing too loudly. Your hand finding mine without a word. The way you make even a Tuesday feel like something worth remembering. I have collected every one of them like small, shining treasures.</p>
+                  <p>Thank you for loving me on the days I am easy to love, and for staying on the days I am not. Thank you for your patience, your laughter, and the way you always seem to know what I need before I do. Loving you has made me softer, braver, and more myself.</p>
+                  <p>If I could choose again — every lifetime, every ending, every beginning — I would still choose you. I would find you in the rain, reach for that same umbrella, and fall in love all over again.</p>
+                  <p class="letter-ps">P.S. You are my favorite hello, my safest place, and my most beautiful forever.</p>
+                  <p class="letter-signoff">Forever yours,<br><span class="letter-signature">Always &amp; all ways</span></p>
+                </div>
+              </div>
+
+              <footer class="letter-foot">
+                <span class="letter-scroll-hint" id="letterScrollHint" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg>
+                  <span id="letterScrollHintText">Scroll gently to read every word</span>
+                </span>
+                <button class="btn btn--rose" type="button" data-goto="story">
+                  <span>Read our story</span>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                </button>
+              </footer>
+            </article>
+            <span class="wax-seal" aria-hidden="true">
+              <svg class="icon"><use href="#icon-heart-solid"></use></svg>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- OUR STORY ---------- -->
+      <section class="page page--story" id="page-story" data-page="story" aria-labelledby="storyTitle" tabindex="-1" hidden>
+        <div class="page-inner">
+
+          <header class="page-head page-head--center reveal">
+            <p class="eyebrow">How we became us</p>
+            <h1 class="page-title" id="storyTitle">Our <em>Story</em></h1>
+            <p class="page-lede">Every love story is beautiful, but ours is my favorite. Here are the chapters I would live all over again.</p>
+          </header>
+
+          <div class="story-timeline">
+
+            <article class="story-item reveal" data-side="left" style="--delay: 80ms">
+              <span class="story-marker" aria-hidden="true">
+                <svg class="icon"><use href="#icon-coffee"></use></svg>
+              </span>
+              <div class="story-card story-card--blush">
+                <div class="story-card__top">
+                  <span class="story-card__icon" aria-hidden="true">
+                    <svg class="icon"><use href="#icon-coffee"></use></svg>
+                  </span>
+                  <div>
+                    <p class="story-date">14 February 2021</p>
+                    <p class="story-tag">How we met</p>
+                  </div>
+                </div>
+                <h2>A borrowed umbrella</h2>
+                <p>It was raining, you had the last umbrella at the little bookshop café, and somehow we both walked home under it. You laughed at my terrible umbrella-holding skills, and I forgot to be nervous. The rain never really stopped us after that.</p>
+                <div class="story-card__foot">
+                  <span class="story-card__hearts" aria-hidden="true">♥ ♥</span>
+                  <span>Chapter one</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="story-item reveal" data-side="right" style="--delay: 140ms">
+              <span class="story-marker" aria-hidden="true">
+                <svg class="icon"><use href="#icon-map-pin"></use></svg>
+              </span>
+              <div class="story-card story-card--cream">
+                <div class="story-card__top">
+                  <span class="story-card__icon" aria-hidden="true">
+                    <svg class="icon"><use href="#icon-map-pin"></use></svg>
+                  </span>
+                  <div>
+                    <p class="story-date">20 March 2021</p>
+                    <p class="story-tag">Our first memory</p>
+                  </div>
+                </div>
+                <h2>The night that felt like home</h2>
+                <p>A tiny street-food market, one shared plate of noodles, and a walk that took three hours longer than it should have. Somewhere between the streetlights and your hand brushing mine, I knew you were going to be someone I would never forget.</p>
+                <div class="story-card__foot">
+                  <span class="story-card__hearts" aria-hidden="true">♥ ♥</span>
+                  <span>Chapter two</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="story-item reveal" data-side="left" style="--delay: 160ms">
+              <span class="story-marker" aria-hidden="true">
+                <svg class="icon"><use href="#icon-sun"></use></svg>
+              </span>
+              <div class="story-card story-card--rose">
+                <div class="story-card__top">
+                  <span class="story-card__icon" aria-hidden="true">
+                    <svg class="icon"><use href="#icon-sun"></use></svg>
+                  </span>
+                  <div>
+                    <p class="story-date">Every ordinary day</p>
+                    <p class="story-tag">Special moments</p>
+                  </div>
+                </div>
+                <h2>The little things</h2>
+                <p>Pancakes that were never quite round. Dancing in the kitchen to songs only we know. Falling asleep on your shoulder halfway through a film. None of it would look like much in a photograph, but these are the moments I would trade nothing for.</p>
+                <div class="story-card__foot">
+                  <span class="story-card__hearts" aria-hidden="true">♥ ♥</span>
+                  <span>Chapter three</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="story-item reveal" data-side="right" style="--delay: 180ms">
+              <span class="story-marker" aria-hidden="true">
+                <svg class="icon"><use href="#icon-heart-solid"></use></svg>
+              </span>
+              <div class="story-card story-card--berry">
+                <div class="story-card__top">
+                  <span class="story-card__icon" aria-hidden="true">
+                    <svg class="icon"><use href="#icon-heart"></use></svg>
+                  </span>
+                  <div>
+                    <p class="story-date">Since 14 February 2022</p>
+                    <p class="story-tag">Our milestone</p>
+                  </div>
+                </div>
+                <h2>Three words, said at last</h2>
+                <p>“I love you.” I had practiced it a hundred times, but when the moment came, it needed no rehearsal. Every year since, I have found new ways to mean it — and I will keep finding them for the rest of our lives.</p>
+                <div class="story-card__foot">
+                  <span class="story-card__hearts" aria-hidden="true">♥ ♥</span>
+                  <span>Chapter four</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="story-closing reveal">
+            <svg class="story-closing__icon" aria-hidden="true"><use href="#icon-heart-solid"></use></svg>
+            <p class="script-note">And the best part?</p>
+            <h2 class="story-closing__title">We're only getting <em>started.</em></h2>
+            <button class="btn btn--rose" type="button" data-goto="anniversary">
+              <span>To our celebration</span>
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- HAPPY ANNIVERSARY ---------- -->
+      <section class="page page--anniversary" id="page-anniversary" data-page="anniversary" aria-labelledby="anniversaryTitle" tabindex="-1" hidden>
+        <div class="page-inner">
+          <div class="anniversary">
+
+            <div class="anniversary__halo" aria-hidden="true"></div>
+            <svg class="anniv-deco anniv-deco--one" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart-solid"></use></svg>
+            <svg class="anniv-deco anniv-deco--two" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart-solid"></use></svg>
+            <svg class="anniv-deco anniv-deco--three" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+            <svg class="anniv-deco anniv-deco--four" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart-solid"></use></svg>
+            <svg class="anniv-deco anniv-deco--five" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+            <svg class="anniv-deco anniv-deco--six" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart-solid"></use></svg>
+
+            <header class="anniversary__head reveal">
+              <p class="eyebrow">Today is all about us</p>
+              <h1 class="anniversary__title" id="anniversaryTitle">Happy <em>Anniversary!</em></h1>
+              <p class="anniversary__days">
+                <svg class="icon" aria-hidden="true"><use href="#icon-heart-solid"></use></svg>
+                <span><strong id="daysTogether">0</strong> days of us</span>
+                <span class="anniversary__dot" aria-hidden="true">·</span>
+                <span>and counting</span>
+              </p>
+            </header>
+
+            <div class="anniversary__card reveal" style="--delay: 140ms">
+              <span class="anniversary__quote" aria-hidden="true">
+                <svg class="icon"><use href="#icon-heart"></use></svg>
+              </span>
+              <p class="anniversary__message">To the one who makes my heart feel like home — thank you for every laugh, every quiet morning, and every version of us. Here's to us, and to all the chapters still unwritten.</p>
+              <p class="anniversary__sign">I love you, today and every day after.</p>
+              <button class="btn btn--wish" id="wishBtn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+                <span id="wishBtnLabel">Make a wish</span>
+              </button>
+            </div>
+
+            <div class="wish-reveal" id="wishReveal" aria-live="polite">
+              <div class="wish-card">
+                <span class="wish-card__icon" aria-hidden="true">
+                  <svg class="icon"><use href="#icon-sparkle"></use></svg>
+                </span>
+                <p class="wish-card__label">I wished for...</p>
+                <p class="wish-card__text" id="wishText"></p>
+              </div>
+            </div>
+
+            <div class="anniversary__next reveal" style="--delay: 220ms">
+              <button class="btn btn--ghost" type="button" data-goto="memories">
+                <span>See our memories</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- OUR MEMORIES ---------- -->
+      <section class="page page--memories" id="page-memories" data-page="memories" aria-labelledby="memoriesTitle" tabindex="-1" hidden>
+        <div class="page-inner">
+
+          <header class="page-head page-head--center reveal">
+            <p class="eyebrow">Little pieces of forever</p>
+            <h1 class="page-title" id="memoriesTitle">Our <em>Memories</em></h1>
+            <p class="page-lede">A handful of moments I never want to forget. Tap any photo to hold it a little closer.</p>
+          </header>
+
+          <div class="gallery" id="gallery" aria-label="Photo memories"></div>
+
+          <footer class="memories-foot reveal">
+            <p class="script-note memories-foot__note">And this is only the beginning...</p>
+            <div class="memories-foot__actions">
+              <button class="btn btn--ghost" type="button" data-goto="anniversary">
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg>
+                <span>Back to our celebration</span>
+              </button>
+              <button class="btn btn--rose" type="button" data-goto="letter">
+                <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+                <span>Read it again</span>
+              </button>
+            </div>
+            <p class="memories-foot__credit">Made with love, just for you.</p>
+          </footer>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Gallery card template -->
+  <template id="memoryTemplate">
+    <button class="memory-card reveal" type="button">
+      <span class="memory-card__media">
+        <img class="memory-card__img" src="" alt="" loading="lazy" decoding="async">
+        <span class="memory-card__fallback" aria-hidden="true">
+          <svg class="icon"><use href="#icon-heart-solid"></use></svg>
+        </span>
+        <span class="memory-card__badge" aria-hidden="true">
+          <svg class="icon"><use href="#icon-expand"></use></svg>
+        </span>
+      </span>
+      <span class="memory-card__cap">
+        <span class="memory-card__caption"></span>
+        <span class="memory-card__date"></span>
+      </span>
+    </button>
+  </template>
+
+  <!-- Photo lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close photo preview">
+      <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <div class="lightbox__stage" id="lightboxStage">
+        <span class="lightbox__fallback" aria-hidden="true">
+          <svg class="icon"><use href="#icon-heart-solid"></use></svg>
+        </span>
+        <img class="lightbox__img" id="lightboxImage" src="" alt="">
+      </div>
+      <figcaption class="lightbox__bar">
+        <div class="lightbox__text">
+          <p class="lightbox__counter" id="lightboxCounter"></p>
+          <p class="lightbox__title" id="lightboxTitle"></p>
+        </div>
+        <div class="lightbox__nav">
+          <button class="lightbox__navbtn" id="lightboxPrev" type="button" aria-label="Previous photo">
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg>
+          </button>
+          <button class="lightbox__navbtn" id="lightboxNext" type="button" aria-label="Next photo">
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+          </button>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1079,7 +1079,7 @@
   }
 
   /* ========================================================================
-     12. Optional background music (Web Audio, starts only on button press)
+     12. Background music (Web Audio, starts on open or first tap/key press)
      ======================================================================== */
   const MUSIC_CHORDS = {
     Dmaj7: { bass: 38, pad: [50, 57, 61, 66], arp: [62, 66, 69, 73, 74, 78] },
@@ -1180,7 +1180,13 @@
       this.starting = true;
 
       try {
-        if (this.ctx.state !== "running") await this.ctx.resume();
+        if (this.ctx.state !== "running") {
+          // Some browsers keep resume() pending until the first tap or key press.
+          await Promise.race([
+            this.ctx.resume(),
+            new Promise((resolve) => window.setTimeout(resolve, 250)),
+          ]);
+        }
         if (this.ctx.state !== "running") throw new Error("Audio playback was blocked by the browser.");
       } catch (error) {
         this.starting = false;
@@ -1407,6 +1413,9 @@
     const title = els.musicTitle;
     if (!button) return;
 
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    let pendingStart = null;
+
     const setButtonState = (isPlaying) => {
       button.classList.toggle("is-playing", isPlaying);
       button.setAttribute("aria-pressed", String(isPlaying));
@@ -1414,32 +1423,86 @@
       if (title) title.textContent = isPlaying ? "Pause music" : "Play music";
     };
 
+    const markUnavailable = () => {
+      button.disabled = true;
+      if (title) title.textContent = "Music unavailable";
+    };
+
+    if (!AudioContextClass) {
+      markUnavailable();
+      return;
+    }
+
+    const ensurePlaying = () => {
+      if (music && music.playing) {
+        setButtonState(true);
+        return Promise.resolve(true);
+      }
+      if (pendingStart) return pendingStart;
+
+      pendingStart = (async () => {
+        try {
+          if (!music) music = new RomanticMusic();
+          await music.start();
+          setButtonState(true);
+          return true;
+        } catch (error) {
+          // Browsers block sound until the first tap or key press. Stay ready and quiet.
+          setButtonState(false);
+          return false;
+        } finally {
+          pendingStart = null;
+        }
+      })();
+
+      return pendingStart;
+    };
+
+    const gestureEvents = ["pointerdown", "touchstart", "keydown"];
+
+    const removeGestureStart = () => {
+      gestureEvents.forEach((type) => document.removeEventListener(type, handleGesture, true));
+    };
+
+    const attemptFromGesture = () => {
+      ensurePlaying().then((started) => {
+        if (started) {
+          removeGestureStart();
+          return;
+        }
+        // An autoplay attempt may have still been pending. Try once more now.
+        ensurePlaying().then((retried) => {
+          if (retried) removeGestureStart();
+        });
+      });
+    };
+
+    function handleGesture(event) {
+      // The music button runs its own toggle, so its first tap does not double-start.
+      if (event.type !== "keydown") {
+        const target = event.target;
+        if (target && target.closest && target.closest("#musicToggle")) return;
+      }
+      attemptFromGesture();
+    }
+
+    gestureEvents.forEach((type) => document.addEventListener(type, handleGesture, true));
+
+    // Try to start right away. If the browser blocks autoplay, the listeners above
+    // start the music on the first tap or key press (the first PIN digit).
+    ensurePlaying().then((started) => {
+      if (started) removeGestureStart();
+    });
+
     button.addEventListener("click", async () => {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) {
-        if (title) title.textContent = "Music unavailable";
-        button.disabled = true;
+      if (music && music.playing) {
+        await music.stop();
+        setButtonState(false);
         return;
       }
 
-      if (music && music.starting) return;
-
-      try {
-        // Created on the first click, so no audio is ever prepared or played on page load.
-        if (!music) music = new RomanticMusic();
-
-        if (music.playing) {
-          await music.stop();
-          setButtonState(false);
-        } else {
-          await music.start();
-          setButtonState(true);
-        }
-      } catch (error) {
-        console.warn("Background music could not start:", error);
-        setButtonState(false);
-        if (title) title.textContent = "Music unavailable";
-      }
+      const started = await ensurePlaying();
+      if (started) removeGestureStart();
     });
   }
 

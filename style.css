@@ -1857,7 +1857,8 @@ a:focus-visible {
   color: #fff;
 }
 
-.story-card > p {
+.story-card > p,
+.story-body p {
   margin: 0;
   color: var(--ink-soft);
   font-size: 0.9rem;
@@ -1865,8 +1866,47 @@ a:focus-visible {
   line-height: 1.8;
 }
 
-.story-card--berry > p {
+.story-body p {
+  margin-bottom: 0.85em;
+}
+
+.story-body p:last-child {
+  margin-bottom: 0;
+}
+
+.story-card--berry > p,
+.story-card--berry .story-body p {
   color: rgba(255, 244, 248, 0.88);
+}
+
+.story-body strong {
+  color: var(--berry-800);
+  font-weight: 700;
+}
+
+.story-card--berry .story-body strong {
+  color: #fff;
+}
+
+.story-body .story-quote {
+  color: var(--rose-500);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.story-card--berry .story-body .story-quote {
+  color: #f3c78f;
+}
+
+.story-body .story-beat {
+  margin: 0.2em 0 0.65em;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .story-card__foot {
@@ -1900,9 +1940,9 @@ a:focus-visible {
 }
 
 .story-closing {
-  max-width: 560px;
+  max-width: 720px;
   margin: clamp(34px, 4vw, 52px) auto 0;
-  padding: clamp(24px, 3vw, 36px);
+  padding: clamp(24px, 3vw, 40px);
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 30px;
   background: rgba(255, 255, 255, 0.46);
@@ -1921,7 +1961,7 @@ a:focus-visible {
 }
 
 .story-closing__title {
-  margin: 2px 0 20px;
+  margin: 2px 0 22px;
   color: var(--berry-800);
   font-family: var(--font-display);
   font-size: clamp(2rem, 3.4vw, 2.8rem);
@@ -1932,6 +1972,35 @@ a:focus-visible {
 
 .story-closing__title em {
   color: var(--rose-500);
+}
+
+.story-closing__body {
+  margin-bottom: 26px;
+  text-align: left;
+}
+
+.story-closing__body p {
+  margin: 0 0 0.9em;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.82;
+}
+
+.story-closing__body strong {
+  color: var(--berry-800);
+  font-weight: 700;
+}
+
+.story-closing__body .story-closing__final {
+  margin-bottom: 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(160, 80, 105, 0.16);
+  color: var(--berry-800);
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  line-height: 1.5;
+  text-align: center;
 }
 
 /* 9. Happy Anniversary
@@ -3067,9 +3136,19 @@ a:focus-visible {
     font-size: 1.82rem;
   }
 
-  .story-card > p {
+  .story-card > p,
+  .story-body p {
     font-size: 0.88rem;
     line-height: 1.74;
+  }
+
+  .story-closing__body p {
+    font-size: 0.9rem;
+    line-height: 1.76;
+  }
+
+  .story-closing__body .story-closing__final {
+    font-size: 1.1rem;
   }
 
   .anniversary__title {
